@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'providers/producto_provider.dart';
 import 'providers/venta_provider.dart';
+import 'screens/inicio_page.dart';
 
 void main() {
   runApp(
@@ -31,11 +32,12 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: const Color(0xFF2E7D32),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF2E7D32),
+          foregroundColor: Colors.white,
+        ),
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Ventas - Lácteos')),
-        body: const Center(child: Text('Base configurada correctamente')),
-      ),
+      home: const InicioPage(),
     );
   }
 }
