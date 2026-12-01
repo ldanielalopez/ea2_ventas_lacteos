@@ -17,7 +17,7 @@ class ProductoFormPage extends StatefulWidget {
 class _ProductoFormPageState extends State<ProductoFormPage> {
   static const List<String> _categorias = [
     'Yogur',
-    'Leche',
+    'Leches',
     'Queso',
     'Postres',
   ];
