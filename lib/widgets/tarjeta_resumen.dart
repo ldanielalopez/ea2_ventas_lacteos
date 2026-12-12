@@ -16,10 +16,7 @@ class TarjetaResumen extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget textoTitulo = Text(
       titulo,
-      style: TextStyle(
-        fontSize: 13,
-        color: Colors.grey.shade700,
-      ),
+      style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
     );
 
     final Widget textoValor = Text(
@@ -44,16 +41,8 @@ class TarjetaResumen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: tituloArriba
-              ? [
-                  textoTitulo,
-                  const SizedBox(height: 6),
-                  textoValor,
-                ]
-              : [
-                  textoValor,
-                  const SizedBox(height: 6),
-                  textoTitulo,
-                ],
+              ? [textoTitulo, const SizedBox(height: 6), textoValor]
+              : [textoValor, const SizedBox(height: 6), textoTitulo],
         ),
       ),
     );

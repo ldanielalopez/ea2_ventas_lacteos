@@ -12,9 +12,7 @@ void main() {
         ChangeNotifierProvider(
           create: (_) => ProductoProvider()..cargarProductos(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => VentaProvider()..cargarVentas(),
-        ),
+        ChangeNotifierProvider(create: (_) => VentaProvider()..cargarVentas()),
       ],
       child: const MyApp(),
     ),

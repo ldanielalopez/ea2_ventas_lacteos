@@ -13,10 +13,7 @@ class InicioPage extends StatelessWidget {
   const InicioPage({super.key});
 
   void _navegar(BuildContext context, Widget destino) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => destino),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => destino));
   }
 
   @override
@@ -26,9 +23,7 @@ class InicioPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: const Color(0xFFE8F5E9),
-      appBar: AppBar(
-        title: const Text('Ventas - Lácteos'),
-      ),
+      appBar: AppBar(title: const Text('Ventas - Lácteos')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

@@ -35,16 +35,14 @@ class _ProductosPageState extends State<ProductosPage> {
   Future<void> _abrirFormulario({Producto? producto}) async {
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ProductoFormPage(producto: producto),
-      ),
+      MaterialPageRoute(builder: (_) => ProductoFormPage(producto: producto)),
     );
     if (!mounted) return;
     final String filtroActual = _busquedaCtrl.text.trim();
     if (filtroActual.isNotEmpty) {
       await context.read<ProductoProvider>().cargarProductos(
-            filtro: filtroActual,
-          );
+        filtro: filtroActual,
+      );
     }
   }
 
@@ -53,9 +51,7 @@ class _ProductosPageState extends State<ProductosPage> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Eliminar producto'),
-        content: Text(
-          '¿Deseas eliminar "${producto.nombre}" del catálogo?',
-        ),
+        content: Text('¿Deseas eliminar "${producto.nombre}" del catálogo?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -107,14 +103,12 @@ class _ProductosPageState extends State<ProductosPage> {
     final List<Producto> productosFiltrados = _categoriaSeleccionada == 'Todos'
         ? provider.productos
         : provider.productos
-            .where((p) => p.categoria == _categoriaSeleccionada)
-            .toList();
+              .where((p) => p.categoria == _categoriaSeleccionada)
+              .toList();
 
     return Scaffold(
       backgroundColor: const Color(0xFFE8F5E9),
-      appBar: AppBar(
-        title: const Text('Productos'),
-      ),
+      appBar: AppBar(title: const Text('Productos')),
       body: Column(
         children: [
           Padding(
@@ -124,8 +118,8 @@ class _ProductosPageState extends State<ProductosPage> {
               onChanged: (valor) {
                 setState(() {});
                 context.read<ProductoProvider>().cargarProductos(
-                      filtro: valor.trim(),
-                    );
+                  filtro: valor.trim(),
+                );
               },
               decoration: InputDecoration(
                 hintText: 'Buscar producto por nombre...',
@@ -183,8 +177,9 @@ class _ProductosPageState extends State<ProductosPage> {
                   backgroundColor: Colors.white,
                   labelStyle: TextStyle(
                     color: seleccionada ? Colors.white : Colors.black87,
-                    fontWeight:
-                        seleccionada ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: seleccionada
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                   side: BorderSide(
                     color: seleccionada
@@ -206,35 +201,35 @@ class _ProductosPageState extends State<ProductosPage> {
             child: provider.cargando
                 ? const Center(child: CircularProgressIndicator())
                 : productosFiltrados.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            _busquedaCtrl.text.isNotEmpty ||
-                                    _categoriaSeleccionada != 'Todos'
-                                ? 'No se encontraron productos con ese filtro'
-                                : 'No hay productos registrados.\nPresiona + para agregar uno.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: Colors.grey.shade700,
-                            ),
-                          ),
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        _busquedaCtrl.text.isNotEmpty ||
+                                _categoriaSeleccionada != 'Todos'
+                            ? 'No se encontraron productos con ese filtro'
+                            : 'No hay productos registrados.\nPresiona + para agregar uno.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: Colors.grey.shade700,
                         ),
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 88),
-                        itemCount: productosFiltrados.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 10),
-                        itemBuilder: (context, index) {
-                          final Producto producto = productosFiltrados[index];
-                          return _TarjetaProducto(
-                            producto: producto,
-                            onTap: () => _abrirFormulario(producto: producto),
-                            onEliminar: () => _confirmarEliminacion(producto),
-                          );
-                        },
                       ),
+                    ),
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 88),
+                    itemCount: productosFiltrados.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      final Producto producto = productosFiltrados[index];
+                      return _TarjetaProducto(
+                        producto: producto,
+                        onTap: () => _abrirFormulario(producto: producto),
+                        onEliminar: () => _confirmarEliminacion(producto),
+                      );
+                    },
+                  ),
           ),
         ],
       ),

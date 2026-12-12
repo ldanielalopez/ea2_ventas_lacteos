@@ -78,21 +78,16 @@ class DatabaseHelper {
   static Future<int> contarVentasProducto(int id) async {
     final Database db = await obtenerBaseDatos();
     final int? total = Sqflite.firstIntValue(
-      await db.rawQuery(
-        'SELECT COUNT(*) FROM ventas WHERE producto_id = ?',
-        [id],
-      ),
+      await db.rawQuery('SELECT COUNT(*) FROM ventas WHERE producto_id = ?', [
+        id,
+      ]),
     );
     return total ?? 0;
   }
 
   static Future<int> eliminarProducto(int id) async {
     final Database db = await obtenerBaseDatos();
-    return db.delete(
-      'productos',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    return db.delete('productos', where: 'id = ?', whereArgs: [id]);
   }
 
   static Future<List<Producto>> obtenerProductosParaVenta() async {

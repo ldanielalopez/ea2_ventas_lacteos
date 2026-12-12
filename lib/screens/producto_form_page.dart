@@ -50,13 +50,11 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
     _precioCtrl = TextEditingController(
       text: p != null
           ? (p.precio == p.precio.roundToDouble()
-              ? p.precio.toStringAsFixed(0)
-              : p.precio.toString())
+                ? p.precio.toStringAsFixed(0)
+                : p.precio.toString())
           : '',
     );
-    _stockCtrl = TextEditingController(
-      text: p != null ? '${p.stock}' : '',
-    );
+    _stockCtrl = TextEditingController(text: p != null ? '${p.stock}' : '');
     _categoria = (p != null && _categorias.contains(p.categoria))
         ? p.categoria
         : _categorias.first;
@@ -78,9 +76,7 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
     return InputDecoration(
       labelText: etiqueta,
       hintText: hint,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: Colors.grey.shade600),
@@ -207,11 +203,10 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
               const SizedBox(height: 16),
               TextFormField(
                 controller: _precioCtrl,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: _decoracionCampo(
-                  'Precio (\$)',
-                  hint: 'Ej. 11000',
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
                 ),
+                decoration: _decoracionCampo('Precio (\$)', hint: 'Ej. 11000'),
                 validator: validarPrecio,
               ),
               const SizedBox(height: 16),
