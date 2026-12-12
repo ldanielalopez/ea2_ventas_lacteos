@@ -52,6 +52,7 @@ lib/
 │   ├── etiqueta_stock.dart       # Indicador visual de disponibilidad
 │   └── tarjeta_resumen.dart      # Tarjeta métrica reutilizable
 └── main.dart                     # Configuración de proveedores y tema verde
+```
 
 ## Instalación y ejecución
 
